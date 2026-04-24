@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "X Home 3h Filter",
+  "version": "1.0.0",
+  "description": "Xのホーム画面の「おすすめ」タブで、3時間より古い投稿を非表示にします。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "X Home 3h Filter"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/home*", "https://twitter.com/home*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
